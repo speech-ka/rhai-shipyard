@@ -1,0 +1,91 @@
+[net]
+	git-fetch-with-cli = true
+
+[unstable]
+	# TODO: enable for release for smaller binary
+	#	build-std = [
+	#		"std",
+	#		"panic_abort",
+	#	]
+	rustc-unicode = true
+
+[profile]
+	[profile.dev]
+		debug = "line-tables-only"
+
+[target.x86_64-unknown-linux-gnu]
+	linker = "clang"
+	rustflags = [
+
+		"-Z",
+		"polonius=next",
+
+		"-Z",
+		"next-solver=coherence",
+
+		#		"-Zunstable-options",
+		#		"--jobs-frontend=8",
+
+		"-C",
+		"link-arg=-fuse-ld=mold",
+
+		"-Z",
+		"share-generics=y",
+
+		"-Z",
+		"threads=8",
+
+	]
+
+[target.wasm32-unknown-unknown]
+	rustflags = [
+
+		"-Z",
+		"polonius=next",
+
+		"-Z",
+		"next-solver=coherence",
+
+		#		"-Zunstable-options",
+		#		"--jobs-frontend=8",
+
+		"--cfg",
+		"getrandom_backend=\"wasm_js\"",
+
+		"--cfg",
+		"web_sys_unstable_apis",
+
+		"-C",
+		"target-feature=+sign-ext,+nontrapping-fptoint",
+
+		"-Z",
+		"share-generics=y",
+
+		"-Z",
+		"threads=8",
+
+	]
+
+[target.x86_64-pc-windows-msvc]
+	linker = "rust-lld.exe"
+	rustflags = [
+
+		"-Z",
+		"polonius=next",
+
+		"-Z",
+		"next-solver=coherence",
+
+		#		"-Zunstable-options",
+		#		"--jobs-frontend=8",
+
+		"-C",
+		"linker-flavor=lld-link",
+
+		"-Z",
+		"share-generics=y",
+
+		"-Z",
+		"threads=8",
+
+	]
